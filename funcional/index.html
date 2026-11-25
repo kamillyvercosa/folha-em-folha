@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="papel">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Doe e encontre livros didáticos para o próximo ano letivo.">
+  <meta name="theme-color" content="#f8f2e7">
+  <title>Folha em Folha | Troca de livros didáticos</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./offline/storage.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#principal">Ir para o conteúdo</a>
+  <header class="header">
+    <div class="shell top">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"></span>Folha em Folha</a>
+      <nav class="main-nav" id="navigation" aria-label="Navegação principal"></nav>
+      <div class="header-tools">
+        <label class="theme-picker">
+          <span>Tema</span>
+          <select id="theme" name="theme">
+            <option value="papel">Papel</option>
+            <option value="jardim">Jardim</option>
+            <option value="azul">Azul</option>
+            <option value="escuro">Escuro</option>
+          </select>
+        </label>
+        <div id="account" class="account"></div>
+      </div>
+    </div>
+  </header>
+  <div id="notice" class="shell notice" role="status"></div>
+  <main class="shell main" id="principal" tabindex="-1"><p>Carregando o Folha em Folha…</p></main>
+  <footer class="shell footer"><span>Folha em Folha</span><span>Projeto PWEB · Equipe 2 · Kamily e Luna</span></footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <noscript><p class="shell">Ative o JavaScript para usar o catálogo.</p></noscript>
+</body>
+</html>

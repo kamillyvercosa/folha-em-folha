@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="papel">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Doe e encontre livros didáticos para o próximo ano letivo.">
+  <meta name="theme-color" content="#f8f2e7">
+  <title>Folha em Folha | Troca de livros didáticos</title>
+  <style>
+* { box-sizing: border-box; }
+:root {
+  color-scheme: only light;
+  --paper: #f7f5ef;
+  --white: #fffefb;
+  --ink: #202720;
+  --muted: #545e53;
+  --line: #dddcd1;
+  --forest: #203c30;
+  --moss: #395a45;
+  --lime: #dfecb5;
+  --accent: var(--forest);
+  --primary: var(--forest);
+  --on-primary: #fff;
+  --on-hero: #fff;
+  --hero-muted: #e1e8df;
+  --light-ink: var(--forest);
+  --tint: #e8eddb;
+  --tint-ink: #37503d;
+  --peer: #eeeae0;
+  --shelf: #2d4b3d;
+  --focus: #507752;
+  --control-line: #899481;
+  --success-surface: #eaf2d9;
+  --success-line: #a0b891;
+  --error: #8a322e;
+  --error-surface: #faeae4;
+  --error-line: #e3b0a9;
+  --amber: #f8ead0;
+  --amber-ink: #6f4a23;
+  --rose: #f3e4df;
+  --rose-ink: #733b31;
+  --serif: Georgia, 'Times New Roman', serif;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+:root[data-theme="papel"] {
+  --paper: #f8f2e7;
+  --white: #fffaf1;
+  --ink: #342329;
+  --muted: #63534d;
+  --line: #dacac0;
+  --forest: #643344;
+  --moss: #855164;
+  --lime: #f8dfae;
+  --hero-muted: #f7e9e2;
+  --tint: #f2e3dc;
+  --tint-ink: #673c4b;
+  --peer: #efe6db;
+  --shelf: #794357;
+  --focus: #9a4962;
+  --control-line: #9c837a;
+  --success-surface: #f2e3dc;
+  --success-line: #bc9c93;
+}
+:root[data-theme="azul"] {
+  --paper: #edf4fb;
+  --white: #fdfeff;
+  --ink: #172d45;
+  --muted: #465d76;
+  --line: #cbd8e6;
+  --forest: #1c4268;
+  --moss: #38698e;
+  --lime: #d4eaff;
+  --hero-muted: #e4effa;
+  --tint: #dfecf9;
+  --tint-ink: #294d71;
+  --peer: #e8eff7;
+  --shelf: #31577e;
+  --focus: #2863a0;
+  --control-line: #718ba5;
+  --success-surface: #dfeefa;
+  --success-line: #9ab7d0;
+}
+:root[data-theme="escuro"] {
+  color-scheme: dark;
+  --paper: #111923;
+  --white: #1c2836;
+  --ink: #f0f4fb;
+  --muted: #c0ccdb;
+  --line: #43546a;
+  --forest: #243b54;
+  --moss: #8db8e6;
+  --lime: #b5d6ff;
+  --accent: #b5d6ff;
+  --primary: #b5d6ff;
+  --on-primary: #182c43;
+  --hero-muted: #e0ecfa;
+  --light-ink: #182c43;
+  --tint: #2a425c;
+  --tint-ink: #e4f0ff;
+  --peer: #2b3949;
+  --shelf: #335275;
+  --focus: #abd0ff;
+  --control-line: #8098b3;
+  --success-surface: #273f54;
+  --success-line: #668cae;
+  --error: #ffbdb5;
+  --error-surface: #462a35;
+  --error-line: #a76b77;
+  --amber: #503e28;
+  --amber-ink: #ffe5b8;
+  --rose: #4d2c3a;
+  --rose-ink: #ffc9d1;
+}
+
+body { margin: 0; background: var(--paper); color: var(--ink); }
+button, input, select, textarea { font: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.shell { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.skip { position: absolute; left: 1rem; top: -10rem; z-index: 4; padding: .75rem; background: var(--white); }
+.skip:focus { top: .75rem; }
+.header { border-bottom: 1px solid var(--line); background: var(--white); }
+.top { min-height: 74px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.25rem; }
+.brand { display: flex; gap: .65rem; align-items: center; font-family: var(--serif); font-weight: bold; font-size: 1.35rem; width: fit-content; text-decoration: none; white-space: nowrap; }
+.brand-mark { width: 28px; height: 28px; display: grid; place-content: center; background: var(--forest); border-radius: 8px; }
+.brand-mark::before { content: ''; width: 13px; height: 12px; background: var(--lime); border-radius: 10px 1px 10px 1px; transform: rotate(-12deg); }
+.main-nav { display: flex; gap: 1.5rem; align-self: stretch; }
+.main-nav a { border-bottom: 2px solid transparent; display: grid; align-items: center; text-align: center; text-decoration: none; font-size: .9rem; color: var(--muted); padding-block: .75rem; }
+.main-nav a[aria-current="page"] { border-color: var(--moss); font-weight: 700; color: var(--accent); }
+.account { justify-self: end; display: flex; gap: .7rem; align-items: center; min-width: 0; }
+.account-name { font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 9rem; }
+.main { min-height: 64vh; padding-block: 32px 64px; outline: none; }
+.notice:empty { display: none; }
+.notice { margin-top: 16px; padding: .75rem 1rem; border: 1px solid var(--success-line); border-radius: 10px; background: var(--success-surface); }
+.notice.error, .form-error { color: var(--error); }
+.notice.error { background: var(--error-surface); border-color: var(--error-line); }
+.button { display: inline-flex; align-items: center; justify-content: center; width: fit-content; text-align: center; border: 1px solid transparent; border-radius: 8px; background: var(--primary); padding: .68rem 1rem; color: var(--on-primary); font-size: .9rem; font-weight: 700; text-decoration: none; cursor: pointer; min-height: 42px; }
+.button:hover { filter: brightness(1.12); }
+.button:disabled { opacity: .55; cursor: wait; }
+.button.secondary { border-color: var(--line); background: var(--white); color: var(--accent); }
+.button.light { background: var(--lime); color: var(--light-ink); }
+.hero { background: var(--forest); color: var(--on-hero); border-radius: 18px; min-height: 313px; display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; overflow: hidden; }
+.hero-content { padding: clamp(1.5rem, 5vw, 3.4rem); }
+.eyebrow { margin: 0 0 .75rem; color: var(--lime); font-size: .82rem; letter-spacing: .09em; text-transform: uppercase; font-weight: 750; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { text-wrap: pretty; overflow-wrap: anywhere; }
+h1 { font: normal clamp(2.4rem, 5vw, 4rem)/1.04 var(--serif); margin-bottom: .8rem; letter-spacing: -.045em; }
+h2 { font: normal clamp(1.7rem, 3.5vw, 2.45rem)/1.1 var(--serif); margin-bottom: .65rem; letter-spacing: -.035em; }
+h3 { font: bold 1.22rem/1.22 var(--serif); margin-bottom: .55rem; }
+.hero p:not(.eyebrow) { color: var(--hero-muted); line-height: 1.55; margin-bottom: 1.25rem; max-width: 44ch; }
+.shelf { position: relative; display: flex; align-items: end; justify-content: center; gap: 9px; min-height: 233px; isolation: isolate; padding-right: 2rem; }
+.shelf::before { content: ''; position: absolute; z-index: -1; width: min(100%, 260px); height: 226px; bottom: 0; right: 13%; border-radius: 130px 130px 14px 14px; background: var(--shelf); }
+.spine { display: block; width: 43px; height: 154px; position: relative; border-radius: 5px 5px 2px 2px; background: #e8bd84; box-shadow: inset 4px 0 #0002; }
+.spine::after { content: ''; position: absolute; inset: 14px 9px; border-block: 2px solid #20272054; }
+.spine.tall { height: 186px; width: 48px; background: #aebf8e; }
+.spine.short { height: 126px; width: 39px; background: #d18f79; }
+.spine.tilt { height: 150px; width: 36px; background: #eee5c7; transform: rotate(-14deg); transform-origin: bottom right; margin-left: 28px; }
+.catalog { margin-top: 2.2rem; }
+.section-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.muted { color: var(--muted); }
+.filters { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: .85rem; padding: 1rem; border: 1px solid var(--line); background: var(--white); border-radius: 12px; margin: .65rem 0 1.05rem; }
+.field { display: grid; gap: .35rem; color: var(--ink); font-weight: 650; font-size: .88rem; min-width: 0; }
+input, select, textarea { min-width: 0; width: 100%; border: 1px solid var(--control-line); padding: .65rem .7rem; border-radius: 7px; background: var(--white); color: var(--ink); font-weight: 400; font-size: 1rem; }
+textarea { resize: vertical; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 1rem; }
+.card, .offer, .panel { border: 1px solid var(--line); border-radius: 12px; background: var(--white); padding: 1.15rem; min-width: 0; }
+.card { display: flex; flex-direction: column; align-items: start; }
+.card h3 { margin-top: .75rem; }
+.card .button { margin-top: auto; }
+.card p, .offer p, td, .account-name { overflow-wrap: anywhere; }
+.card p { margin-bottom: .85rem; }
+.tag { display: inline-flex; background: var(--tint); color: var(--tint-ink); border-radius: 99px; padding: .26rem .65rem; font-weight: 650; font-size: .82rem; }
+.tag.amber { background: var(--amber); color: var(--amber-ink); }
+.tag.rose { background: var(--rose); color: var(--rose-ink); }
+.empty { padding: 1.55rem; border: 1px dashed var(--control-line); border-radius: 12px; color: var(--muted); line-height: 1.55; }
+.empty p { margin: 0; }
+.empty p + p { margin-top: .35rem; }
+.page-head { margin: .8rem 0 1.6rem; }
+.page-head p { color: var(--muted); margin: 0; line-height: 1.5; }
+.activity { display: grid; grid-template-columns: 1.15fr .85fr; gap: 1.4rem; align-items: start; }
+.stack { display: grid; gap: .75rem; }
+.queue { padding-left: 1.4rem; margin-bottom: 0; }
+.queue li { padding: .75rem .1rem; border-top: 1px solid var(--line); }
+.queue li p { margin: .45rem 0; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.result-count { font-size: .9rem; margin-bottom: .8rem; }
+.report { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.report-total { background: var(--forest); color: var(--on-hero); border-radius: 12px; padding: 1.1rem 1.35rem; margin-bottom: 1rem; display: flex; align-items: center; gap: .7rem; }
+.report-total strong { font: 2.2rem/1 var(--serif); }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: .65rem .4rem; border-bottom: 1px solid var(--line); text-align: left; }
+th:last-child, td:last-child { text-align: right; }
+tbody tr:last-child td { border: 0; }
+.footer { border-top: 1px solid var(--line); padding-block: 1.35rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; font-size: .9rem; color: var(--muted); }
+.footer span:first-child { font: bold 1rem var(--serif); }
+dialog { border: 1px solid var(--line); border-radius: 15px; background: var(--white); color: var(--ink); max-height: calc(100% - 2rem); width: min(460px, calc(100% - 2rem)); padding: 1.3rem; box-shadow: 0 20px 85px #13181243; }
+dialog::backdrop { background: #14221bb0; }
+.dialog-head { display: flex; justify-content: space-between; align-items: start; gap: .75rem; }
+.close { padding: .25rem .6rem; background: none; color: var(--ink); border: 1px solid var(--line); border-radius: 7px; cursor: pointer; font-size: 1.35rem; }
+.form-error:empty { display: none; }
+.form-error { margin: 0; }
+.link-button { padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; cursor: pointer; justify-self: start; }
+@media (max-width: 760px) {
+  .shell { width: calc(100% - 36px); }
+  .top { grid-template-columns: 1fr auto; gap: 0 .65rem; padding-top: .7rem; }
+  .main-nav { grid-row: 2; grid-column: 1 / -1; justify-content: space-between; gap: .6rem; }
+  .main-nav a { padding-block: .8rem .65rem; }
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .shelf { display: none; }
+  .activity, .report { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .account-name { display: none; }
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters .field:first-child { grid-column: 1 / -1; }
+  .main { padding-top: 20px; }
+}
+
+/* Landing, login and conversations use the original catalog palette. */
+html { scroll-behavior: smooth; }
+.landing-hero { min-height: 370px; }
+.landing-actions { display: flex; align-items: center; gap: .85rem 1.3rem; flex-wrap: wrap; }
+.landing-link { color: var(--hero-muted); text-underline-offset: .25em; }
+.landing-link:hover { color: var(--on-hero); }
+.landing-section { margin-top: clamp(2rem, 5vw, 4.25rem); scroll-margin-top: 1rem; }
+.landing-section h2 { margin-bottom: 1rem; }
+.landing-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.landing-steps .panel { border-top: 3px solid var(--moss); transition: transform .22s ease, box-shadow .22s ease; }
+.landing-steps .panel p { margin-bottom: 0; color: var(--muted); }
+.landing-steps .panel:hover { transform: translateY(-5px); box-shadow: 0 12px 24px #203c301a; }
+.landing-cta { margin-top: 1.6rem; padding: 1.3rem; background: var(--tint); border-radius: 11px; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.landing-cta h2 { margin: 0; }
+.will-reveal { opacity: 0; translate: 0 18px; transition: opacity .45s ease, translate .45s ease, transform .22s ease, box-shadow .22s ease; }
+.will-reveal.shown { opacity: 1; translate: 0 0; }
+.auth-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; max-width: 850px; margin: 1rem auto; }
+.auth-aside { grid-template-columns: 1fr; min-height: 0; }
+.auth-aside h2 { color: var(--on-hero); }
+.auth-panel { padding: clamp(1.1rem, 4vw, 2rem); }
+.auth-panel h1, .chat-heading h1 { font-size: clamp(1.8rem, 4vw, 2.65rem); }
+.auth-switch { margin: .9rem 0 0; }
+.catalog-head p { margin-bottom: 0; }
+.catalog-filters { grid-template-columns: 1.35fr 1.3fr .9fr .9fr; }
+.preferred input { border-color: var(--control-line); }
+.book-location { margin-top: -.35rem; font-size: .88rem; font-weight: 650; color: var(--accent); }
+.conversation-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: .7rem; }
+.conversation-row p { margin: 0; }
+.chat-panel { max-width: 780px; margin-inline: auto; }
+.chat-heading { border-bottom: 1px solid var(--line); margin-bottom: .6rem; }
+.chat-messages { list-style: none; display: flex; flex-direction: column; align-items: start; gap: .65rem; margin: 0; padding: .6rem .3rem; min-height: 190px; max-height: 46vh; overflow-y: auto; }
+.chat-messages li { max-width: 83%; padding: .55rem .8rem; border-radius: 10px; background: var(--peer); overflow-wrap: anywhere; }
+.chat-messages .own { align-self: end; background: var(--tint); }
+.chat-messages p { margin: .12rem 0; white-space: pre-wrap; }
+.chat-messages small { color: var(--muted); }
+.chat-status { margin: .45rem 0; }
+.chat-form:not([hidden]) { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: .6rem; }
+@media (max-width: 760px) {
+  .landing-hero { min-height: 0; }
+  .landing-steps, .auth-layout { grid-template-columns: 1fr; }
+  .auth-aside { grid-row: 2; }
+  .catalog-filters { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .catalog-filters .field:first-child { grid-column: auto; }
+  .conversation-row { grid-template-columns: minmax(0,1fr) auto; }
+  .conversation-row .button { grid-column: 1 / -1; }
+}
+@media (max-width: 455px) {
+  .catalog-filters .preferred { grid-column: 1 / -1; }
+  .catalog-filters .field:nth-child(2) { grid-column: 1 / -1; }
+  .main-nav { gap: .35rem; }
+  .main-nav a { font-size: .79rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .will-reveal { opacity: 1; translate: none; }
+  .will-reveal, .landing-steps .panel { transition: none; }
+  .landing-steps .panel:hover { transform: none; }
+}
+
+.header-tools { display: flex; justify-self: end; align-items: center; gap: .75rem; min-width: 0; }
+.theme-picker { display: inline-flex; align-items: center; gap: .35rem; flex: none; font-size: .82rem; font-weight: 650; }
+.theme-picker select { width: auto; min-height: 42px; padding: .4rem .25rem .4rem .5rem; font-size: .88rem; cursor: pointer; }
+@media (max-width: 540px) {
+  .header-tools { gap: .45rem; }
+  .theme-picker > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .brand { gap: .4rem; font-size: clamp(1.03rem, 4vw, 1.35rem); }
+  .header-tools .button { padding-inline: .6rem; }
+  .theme-picker select { padding-left: .3rem; }
+}
+
+@media (max-width: 360px) {
+  .top { column-gap: .35rem; }
+  .brand-mark { width: 24px; height: 24px; }
+  .header-tools .button { padding-inline: .45rem; font-size: .83rem; }
+}
+  </style>
+</head>
+<body data-offline="true">
+  <a class="skip" href="#principal">Ir para o conteúdo</a>
+  <header class="header">
+    <div class="shell top">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true"></span>Folha em Folha</a>
+      <nav class="main-nav" id="navigation" aria-label="Navegação principal"></nav>
+      <div class="header-tools">
+        <label class="theme-picker">
+          <span>Tema</span>
+          <select id="theme" name="theme">
+            <option value="papel">Papel</option>
+            <option value="jardim">Jardim</option>
+            <option value="azul">Azul</option>
+            <option value="escuro">Escuro</option>
+          </select>
+        </label>
+        <div id="account" class="account"></div>
+      </div>
+    </div>
+  </header>
+  <div id="notice" class="shell notice" role="status"></div>
+  <main class="shell main" id="principal" tabindex="-1"><p>Carregando o Folha em Folha…</p></main>
+  <footer class="shell footer"><span>Folha em Folha</span><span>Projeto PWEB · Equipe 2 · Kamily e Luna · Dados salvos neste navegador</span></footer>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <noscript><p class="shell">Ative o JavaScript para usar o catálogo.</p></noscript>
+  <script>
+(() => {
+const normalize = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('pt-BR');
+const storageKey = 'pweb-folha-em-folha-v2';
+const sessionKey = storageKey + '-student';
+const grades = ['6º ano', '7º ano', '8º ano', '9º ano', '1ª série do EM', '2ª série do EM', '3ª série do EM'];
+const conservation = ['Novo', 'Bom', 'Regular', 'Ruim'];
+
+function database() {
+  const saved = localStorage.getItem(storageKey);
+  const data = saved ? JSON.parse(saved) : { students: [], books: [], requests: [] };
+  data.messages ??= [];
+  return data;
+}
+
+async function update(action) {
+  const write = () => {
+    const data = database();
+    const result = action(data);
+    localStorage.setItem(storageKey, JSON.stringify(data));
+    return result;
+  };
+  if (!navigator.locks) return write();
+  let started = false;
+  try {
+    return await navigator.locks.request(storageKey, () => {
+      started = true;
+      return write();
+    });
+  } catch (error) {
+    if (!started && ['SecurityError', 'NotSupportedError'].includes(error.name)) return write();
+    throw error;
+  }
+}
+
+function studentIn(data) {
+  return data.students.find(student => student.id === Number(sessionStorage.getItem(sessionKey)));
+}
+
+function verify(input, field, label, limit) {
+  const value = typeof input[field] === 'string' ? input[field].trim().replace(/\s+/gu, ' ') : '';
+  if (!value || value.length > limit) throw new Error(label + ' deve ter de 1 a ' + limit + ' caracteres.');
+  return value;
+}
+
+const hex = bytes => Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+const publicStudent = ({ id, name }) => ({ id, name });
+const add = (records, values) => {
+  const record = { id: records.length + 1, ...values };
+  records.push(record);
+  return record;
+};
+
+async function passwordHash(password, salt) {
+  if (!crypto.subtle) throw new Error('Abra este HTML em uma versão atual do Chrome, Edge ou Firefox.');
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({
+    name: 'PBKDF2', hash: 'SHA-256', salt: encoder.encode(salt), iterations: 100000,
+  }, key, 256);
+  return hex(new Uint8Array(bits));
+}
+
+async function authenticate(input, register) {
+  const username = verify(input, 'username', 'O usuário', 30).toLowerCase();
+  const { password } = input;
+  if (!/^[a-z0-9._-]{3,30}$/.test(username)) throw new Error('Use letras sem acento, números ou os sinais . _ - no usuário.');
+  if (typeof password !== 'string' || password.length < 8 || password.length > 128) {
+    throw new Error('A senha deve ter de 8 a 128 caracteres.');
+  }
+  let student;
+  if (register) {
+    const name = verify(input, 'name', 'O nome', 60);
+    const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+    const hash = await passwordHash(password, salt);
+    student = await update(data => {
+      if (data.students.some(item => item.username === username)) throw new Error('Esse nome de usuário já está em uso.');
+      return add(data.students, { name, username, salt, hash });
+    });
+  } else {
+    student = database().students.find(item => item.username === username);
+    if (!student || await passwordHash(password, student.salt) !== student.hash) throw new Error('Usuário ou senha incorretos.');
+  }
+  sessionStorage.setItem(sessionKey, student.id);
+  return { student: publicStudent(student) };
+}
+
+function isOpen(request, books) {
+  return request.status === 'Aguardando' ||
+    (request.status === 'Aceita' && books.get(request.book_id)?.status === 'Reservado');
+}
+
+function getState() {
+  const data = database();
+  const student = studentIn(data);
+  const names = new Map(data.students.map(item => [item.id, item.name]));
+  const books = new Map(data.books.map(book => [book.id, book]));
+  const donations = new Map();
+  for (const book of data.books.filter(item => item.status === 'Doado')) {
+    const key = JSON.stringify([book.series, book.subject]);
+    const row = donations.get(key) || { series: book.series, subject: book.subject, total: 0 };
+    row.total++;
+    donations.set(key, row);
+  }
+  const owns = book => book.owner_id === student?.id;
+  const catalog = data.books.filter(book => book.status === 'Disponível').reverse()
+    .map(book => ({ ...book, owner: names.get(book.owner_id) }));
+  const offers = student ? data.books.filter(owns).reverse() : [];
+  const received = student ? data.requests.filter(item => owns(books.get(item.book_id)))
+    .map(item => ({ ...item, title: books.get(item.book_id).title, requester: names.get(item.student_id) })) : [];
+  const mine = student ? data.requests.filter(item => item.student_id === student.id).reverse() : [];
+  const sent = mine.map(item => {
+    const book = books.get(item.book_id);
+    return { ...item, title: book.title, series: book.series, subject: book.subject,
+      book_status: book.status, owner: names.get(book.owner_id) };
+  });
+  return { student: student ? publicStudent(student) : null, catalog, summary: [...donations.values()],
+    offers, received, sent, openCount: mine.filter(item => isOpen(item, books)).length,
+    series: grades, conditions: conservation };
+}
+
+function offer(data, student, input) {
+  const title = verify(input, 'title', 'O título', 120);
+  const subject = verify(input, 'subject', 'A disciplina', 60);
+  const { series, condition } = input;
+  const location = verify(input, 'location', 'A localização', 120);
+  if (!grades.includes(series) || !conservation.includes(condition)) throw new Error('Selecione uma série e um estado de conservação válidos.');
+  const earlier = data.books.find(item => normalize(item.subject) === normalize(subject));
+  add(data.books, { owner_id: student.id, title, series, condition, location,
+    subject: earlier?.subject || subject, status: 'Disponível' });
+  return 'Livro publicado no catálogo.';
+}
+
+function ask(data, student, book, input) {
+  if (student.id === book.owner_id) throw new Error('Você não pode solicitar seu próprio livro.');
+  if (book.status !== 'Disponível') throw new Error('Este livro não está mais disponível.');
+  const books = new Map(data.books.map(item => [item.id, item]));
+  const pending = data.requests.filter(item => item.student_id === student.id && isOpen(item, books));
+  if (pending.some(item => item.book_id === book.id)) throw new Error('Você já tem uma solicitação para este livro.');
+  if (pending.length >= 3) throw new Error('Você já tem 3 solicitações em aberto.');
+  const request = add(data.requests, { book_id: book.id, student_id: student.id,
+    message: verify(input, 'message', 'A mensagem', 500), status: 'Aguardando' });
+  return { message: 'Solicitação enviada ao doador.', requestId: request.id };
+}
+
+function changeOffer(data, student, book, action, input) {
+  if (action === 'request') return ask(data, student, book, input);
+  if (book.owner_id !== student.id) throw new Error('Somente o doador pode realizar esta ação.');
+  const requests = data.requests.filter(item => item.book_id === book.id);
+  if (action === 'accept') {
+    const requested = requests.find(item => item.id === input.requestId && item.status === 'Aguardando');
+    if (book.status !== 'Disponível' || !requested) throw new Error('Esta solicitação não está mais disponível para aceite.');
+    requested.status = 'Aceita';
+    for (const item of requests) if (item.status === 'Aguardando') item.status = 'Recusada';
+    book.status = 'Reservado';
+    return 'Solicitação aceita. O livro está reservado.';
+  }
+  if (book.status !== 'Reservado') throw new Error('Esta ação exige um livro reservado.');
+  if (action === 'cancel') {
+    requests.find(item => item.status === 'Aceita').status = 'Cancelada';
+    book.status = 'Disponível';
+    return 'Reserva cancelada. O livro voltou ao catálogo.';
+  }
+  book.status = 'Doado';
+  return 'Entrega confirmada. A doação já aparece no painel.';
+}
+
+function conversation(data, id, input) {
+  const user = studentIn(data);
+  const request = data.requests.find(item => item.id === id);
+  const book = request && data.books.find(item => item.id === request.book_id);
+  if (!user) throw new Error('Entre na sua conta para continuar.');
+  if (!book || (user.id !== book.owner_id && user.id !== request.student_id)) {
+    throw new Error('Conversa não encontrada.');
+  }
+  const peer = user.id === book.owner_id ? request.student_id : book.owner_id;
+  const writable = ['Aguardando', 'Aceita'].includes(request.status) && book.status !== 'Doado';
+  if (input) {
+    if (!writable) throw new Error('Esta conversa está encerrada.');
+    add(data.messages, { request_id: id, sender_id: user.id,
+      body: verify(input, 'message', 'A mensagem', 1000), created_at: Date.now() });
+  }
+  return { id, title: book.title, location: book.location || '', writable,
+    person: data.students.find(item => item.id === peer).name,
+    messages: [{ id: 0, sender_id: request.student_id, body: request.message },
+      ...data.messages.filter(message => message.request_id === id).slice(-100)] };
+}
+
+async function api(path, input) {
+  const chat = /^\/api\/chats\/([0-9]+)$/.exec(path);
+  if (chat) return input === undefined ? conversation(database(), Number(chat[1]))
+    : update(data => conversation(data, Number(chat[1]), input));
+  if (path === '/api/state') return getState();
+  if (path === '/api/login' || path === '/api/register') return authenticate(input, path === '/api/register');
+  if (path === '/api/logout') {
+    sessionStorage.removeItem(sessionKey);
+    return { message: 'Você saiu da sua conta.' };
+  }
+  return update(data => {
+    const student = studentIn(data);
+    if (!student) throw new Error('Entre na sua conta para continuar.');
+    if (path === '/api/books') return { message: offer(data, student, input) };
+    const action = /^\/api\/books\/([0-9]+)\/(request|accept|cancel|confirm)$/.exec(path);
+    if (!action) throw new Error('Ação não encontrada.');
+    const book = data.books.find(item => item.id === Number(action[1]));
+    if (!book) throw new Error('Livro não encontrado.');
+    const result = changeOffer(data, student, book, action[2], input);
+    return typeof result === 'string' ? { message: result } : result;
+  });
+}
+
+globalThis.offlineApi = api;
+})();
+
+const main = document.querySelector('#principal');
+const account = document.querySelector('#account');
+const dialog = document.querySelector('#dialog');
+const notice = document.querySelector('#notice');
+const themePicker = document.querySelector('#theme');
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const themeKey = 'folha-theme';
+const defaultTheme = themePicker.value;
+
+function applyTheme(preference) {
+  const valid = Array.from(themePicker.options).some(option => option.value === preference);
+  const theme = valid ? preference : defaultTheme;
+  document.documentElement.dataset.theme = theme;
+  themePicker.value = theme;
+  themeMeta?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--paper').trim());
+}
+
+try { applyTheme(localStorage.getItem(themeKey)); } catch { applyTheme(defaultTheme); }
+
+themePicker.addEventListener('change', () => {
+  applyTheme(themePicker.value);
+  try { localStorage.setItem(themeKey, themePicker.value); } catch {}
+});
+
+window.addEventListener('storage', event => {
+  if (event.key === themeKey) applyTheme(event.newValue);
+});
+
+const navigation = document.querySelector('#navigation');
+const localMode = location.protocol === 'file:' || document.body.dataset.offline === 'true';
+const filters = { location: '', title: '', series: '', subject: '' };
+let chatTimer;
+let landingObserver;
+try { filters.location = localStorage.getItem('folha-local-preference') || ''; } catch {}
+const collator = new Intl.Collator('pt-BR');
+let state;
+let lastPage;
+
+const escape = value => String(value).replace(/[&<>"']/g, character => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+}[character]));
+const normalize = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('pt-BR');
+const empty = (title, detail = '') => '<div class="empty"><p><strong>' + title + '</strong></p>' +
+  (detail ? '<p>' + detail + '</p>' : '') + '</div>';
+
+function button(label, action, extra = '', style = '') {
+  return '<button type="button" class="button ' + style + '" data-action="' + action + '" ' + extra + '>' + label + '</button>';
+}
+
+function badge(status) {
+  const tone = ['Reservado', 'Aguardando'].includes(status) ? 'amber'
+    : ['Recusada', 'Cancelada'].includes(status) ? 'rose' : '';
+  return '<span class="tag ' + tone + '">' + escape(status) + '</span>';
+}
+
+function options(values, placeholder, selected = '') {
+  return '<option value="">' + placeholder + '</option>' + values.map(value =>
+    '<option value="' + escape(value) + '"' + (value === selected ? ' selected' : '') + '>' + escape(value) + '</option>'
+  ).join('');
+}
+
+async function api(path, data) {
+  if (localMode) return globalThis.offlineApi(path, data);
+  const response = await fetch(path, data === undefined ? {} : {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || 'Não foi possível concluir a ação.');
+  return result;
+}
+
+function flash(message, error = false) {
+  notice.classList.toggle('error', error);
+  notice.textContent = message;
+}
+
+async function refresh() {
+  state = await api('/api/state');
+  render();
+}
+
+function currentPage() {
+  const hash = location.hash.slice(1);
+  if (['entrar', 'cadastro', 'atividade', 'painel', 'catalogo', 'conversas'].includes(hash) || /^chat-[0-9]+$/.test(hash)) return hash;
+  return hash === 'principal' ? lastPage || 'inicio' : 'inicio';
+}
+
+function navigate(page) {
+  if (location.hash === '#' + page) render();
+  else location.hash = page;
+}
+
+function render() {
+  window.clearInterval(chatTimer);
+  landingObserver?.disconnect();
+  const requested = currentPage();
+  const publicPage = ['inicio', 'entrar', 'cadastro'].includes(requested);
+  const page = !publicPage && !state?.student ? 'entrar' : requested;
+  lastPage = page;
+  navigation.innerHTML = state?.student && page !== 'inicio' ? [
+    ['catalogo', 'Catálogo'], ['conversas', 'Conversas'], ['atividade', 'Minha atividade'], ['painel', 'Doações'],
+  ].map(([id, label]) => '<a href="#' + id + '"' +
+      (page === id || (id === 'conversas' && page.startsWith('chat-')) ? ' aria-current="page"' : '') +
+      '>' + label + '</a>').join('') :
+    '<a href="#inicio">Início</a><a href="#como-funciona">Como funciona</a>';
+  account.innerHTML = state?.student
+    ? (page === 'inicio' ? '<a class="button secondary" href="#catalogo">Meu acervo</a>' :
+      '<span class="account-name" title="' + escape(state.student.name) + '">' + escape(state.student.name) + '</span>' +
+      button('Sair', 'logout', '', 'secondary'))
+    : '<a class="button secondary" href="#entrar">Entrar</a>';
+
+  if (page === 'inicio') return renderLanding();
+  if (page === 'entrar' || page === 'cadastro') return authPage(page === 'cadastro');
+  if (page === 'atividade') return renderActivity();
+  if (page === 'painel') return renderReport();
+  if (page === 'conversas') return renderConversations();
+  if (page.startsWith('chat-')) return renderChat(Number(page.slice(5)));
+  renderCatalog();
+}
+
+function renderLanding() {
+  const destination = state?.student ? 'catalogo' : 'entrar';
+  main.innerHTML = [
+    '<section class="hero landing-hero" aria-labelledby="landing-title"><div class="hero-content">',
+    '<p class="eyebrow">Troca de livros didáticos</p>',
+    '<h1 id="landing-title">Um livro.<br>Um próximo leitor.</h1>',
+    '<p>Encontre livros escolares perto de você ou doe os que já usou. Combine a entrega em uma conversa com a outra pessoa.</p>',
+    '<div class="landing-actions"><a class="button light" href="#' + destination + '">Acessar o catálogo</a>',
+    '<a class="landing-link" href="#como-funciona">Como funciona</a></div></div>',
+    '<div class="shelf" aria-hidden="true"><span class="spine"></span><span class="spine tall"></span>',
+    '<span class="spine short"></span><span class="spine tilt"></span></div></section>',
+    '<section class="landing-section" id="como-funciona" aria-labelledby="steps-title">',
+    '<h2 id="steps-title">Como funciona</h2><div class="landing-steps">',
+    '<article class="panel reveal"><h3>Encontre perto de você</h3><p>Pesquise por cidade ou bairro. Use a série e a disciplina para refinar os resultados.</p></article>',
+    '<article class="panel reveal"><h3>Ofereça um livro</h3><p>Informe o título, o estado de conservação e a região em que pode entregar o livro.</p></article>',
+    '<article class="panel reveal"><h3>Combine a entrega</h3><p>Escolha um livro e abra uma conversa privada com quem fez a oferta.</p></article></div>',
+    '<div class="landing-cta reveal"><h2>Tem um livro para doar?</h2><a class="button" href="#' + destination + '">Entrar no Folha em Folha</a></div></section>',
+  ].join('');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    landingObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('shown');
+        landingObserver.unobserve(entry.target);
+      }
+    }, { threshold: .12 });
+    for (const item of main.querySelectorAll('.reveal')) {
+      item.classList.add('will-reveal');
+      landingObserver.observe(item);
+    }
+  }
+}
+
+function renderCatalog() {
+  const subjects = [...new Set(state.catalog.map(book => book.subject))].sort(collator.compare);
+  if (!subjects.includes(filters.subject)) filters.subject = '';
+  main.innerHTML = [
+    '<section class="catalog" aria-labelledby="books-heading"><div class="section-head catalog-head">',
+    '<div><h1 id="books-heading">Livros disponíveis</h1><p class="muted">Confira as ofertas por cidade ou bairro.</p></div>',
+    button('Oferecer um livro', 'offer'), '</div>',
+    '<div class="filters catalog-filters" role="group" aria-label="Filtros do catálogo">',
+    '<label class="field preferred">Cidade ou bairro<input type="search" name="location" value="' + escape(filters.location) + '" placeholder="Ex.: Maceió ou Jaraguá"></label>',
+    '<label class="field">Buscar por título<input type="search" name="title" value="' + escape(filters.title) + '" placeholder="Ex.: Matemática"></label>',
+    '<label class="field">Série<select name="series">' + options(state.series, 'Todas as séries', filters.series) + '</select></label>',
+    '<label class="field">Disciplina<select name="subject">' + options(subjects, 'Todas as disciplinas', filters.subject) + '</select></label>',
+    '</div><div id="results"></div></section>',
+  ].join('');
+  renderResults();
+}
+
+function renderResults() {
+  const title = normalize(filters.title.trim());
+  const place = normalize(filters.location.trim());
+  const books = state.catalog.filter(book => normalize(book.title).includes(title) &&
+    (!place || normalize(book.location || '').includes(place)) &&
+    (!filters.series || filters.series === book.series) &&
+    (!filters.subject || filters.subject === book.subject));
+  const results = document.querySelector('#results');
+  const count = '<p class="muted result-count" role="status">' + books.length +
+    (books.length === 1 ? ' livro encontrado' : ' livros encontrados') + '</p>';
+  if (!books.length) {
+    results.innerHTML = count + (state.catalog.length
+      ? empty('Nenhum livro corresponde à busca.', 'Tente outro título ou ajuste os filtros.')
+      : empty('O catálogo está vazio.', 'Use “Oferecer um livro” para publicar a primeira doação.'));
+    return;
+  }
+  results.innerHTML = count + '<div class="cards">' + books.map(book => {
+    const own = book.owner_id === state.student?.id;
+    const waiting = state.sent.find(request => request.book_id === book.id && request.status === 'Aguardando');
+    const action = own ? '<a class="button secondary" href="#atividade">Gerenciar oferta</a>'
+      : waiting ? chatLink(waiting.id, 'Abrir conversa')
+        : button('Escolher livro', 'request', 'data-book="' + book.id + '"');
+    return '<article class="card">' + badge(book.condition) + '<h3>' + escape(book.title) +
+      '</h3><p class="muted">' + escape(book.subject) + ' · ' + escape(book.series) +
+      '<br>Oferecido por ' + escape(book.owner) + '</p><p class="book-location">' + escape(book.location || 'Localização não informada') + '</p>' + action + '</article>';
+  }).join('') + '</div>';
+}
+
+function heading(title, detail) {
+  return '<header class="page-head"><h1>' + title + '</h1><p>' + detail + '</p></header>';
+}
+
+function renderActivity() {
+  main.innerHTML = heading('Minha atividade', 'Acompanhe seus livros e suas solicitações.');
+  if (!state.student) {
+    main.innerHTML += '<div class="panel"><p>Entre para acompanhar suas ofertas e solicitações.</p>' +
+      button('Entrar', 'login') + '</div>';
+    return;
+  }
+  const offers = state.offers.map(offer => {
+    const requests = state.received.filter(request => request.book_id === offer.id);
+    const actions = offer.status === 'Reservado' ? '<div class="actions">' +
+      button('Confirmar entrega', 'confirm', 'data-book="' + offer.id + '"') +
+      button('Cancelar reserva', 'cancel', 'data-book="' + offer.id + '"', 'secondary') + '</div>' : '';
+    const queue = requests.length ? '<h4>Solicitações por ordem de chegada</h4><ol class="queue">' +
+      requests.map(item => {
+        const accept = offer.status === 'Disponível' && item.status === 'Aguardando'
+          ? button('Aceitar solicitação', 'accept', 'data-book="' + offer.id + '" data-request="' + item.id + '"', 'secondary') : '';
+        return '<li><strong>' + escape(item.requester) + '</strong> ' + badge(item.status) +
+          '<p>' + escape(item.message) + '</p><div class="actions">' + chatLink(item.id) + accept + '</div></li>';
+      }).join('') + '</ol>' : '<p class="muted">Nenhuma solicitação recebida.</p>';
+    return '<article class="offer"><div class="section-head"><h3>' + escape(offer.title) + '</h3>' +
+      badge(offer.status) + '</div><p class="muted">' + escape(offer.subject) + ' · ' + escape(offer.series) +
+      ' · ' + escape(offer.condition) + '</p>' + queue + actions + '</article>';
+  }).join('');
+  const sent = state.sent.map(request => '<article class="offer"><div class="section-head"><h3>' +
+    escape(request.title) + '</h3>' + badge(request.status === 'Aceita' && request.book_status === 'Doado'
+      ? 'Entrega confirmada' : request.status) + '</div><p class="muted">' + escape(request.owner) +
+    ' · ' + escape(request.subject) + ' · ' + escape(request.series) + '</p><p>' +
+    escape(request.message) + '</p>' + chatLink(request.id) + '</article>').join('');
+  main.innerHTML += '<div class="activity"><section><div class="section-head"><h2>Minhas ofertas</h2>' +
+    button('Oferecer livro', 'offer', '', 'secondary') + '</div><div class="stack">' +
+    (offers || empty('Você ainda não ofereceu livros.')) + '</div></section><section><h2>Minhas solicitações</h2>' +
+    '<p class="muted">' + state.openCount + ' de 3 solicitações em aberto</p><div class="stack">' +
+    (sent || empty('Você ainda não solicitou livros.', '<a href="#catalogo">Explorar catálogo</a>')) +
+    '</div></section></div>';
+}
+
+function totalsBy(key) {
+  const totals = new Map();
+  for (const item of state.summary) {
+    totals.set(item[key], (totals.get(item[key]) || 0) + item.total);
+  }
+  return totals;
+}
+
+function table(label, entries) {
+  return '<table><thead><tr><th scope="col">' + label + '</th><th scope="col">Doados</th></tr></thead><tbody>' +
+    entries.map(([name, total]) => '<tr><td>' + escape(name) + '</td><td>' + total + '</td></tr>').join('') +
+    '</tbody></table>';
+}
+
+function renderReport() {
+  const total = state.summary.reduce((sum, item) => sum + item.total, 0);
+  main.innerHTML = heading('Painel de doações', 'O painel contabiliza as entregas confirmadas pelos doadores.') +
+    '<div class="report-total"><strong>' + total + '</strong>' + (total === 1 ? ' livro doado' : ' livros doados') + '</div>';
+  if (!total) {
+    main.innerHTML += empty('Nenhuma entrega confirmada ainda.');
+    return;
+  }
+  const series = totalsBy('series');
+  const subject = totalsBy('subject');
+  main.innerHTML += '<div class="report"><section class="panel"><h2>Por série</h2>' +
+    table('Série', state.series.map(name => [name, series.get(name) || 0])) +
+    '</section><section class="panel"><h2>Por disciplina</h2>' +
+    table('Disciplina', [...subject].sort(([a], [b]) => collator.compare(a, b))) + '</section></div>' +
+    '<section class="panel"><h2>Por série e disciplina</h2>' +
+    table('Série · Disciplina', [...state.summary].sort((a, b) =>
+      state.series.indexOf(a.series) - state.series.indexOf(b.series) || collator.compare(a.subject, b.subject)
+    ).map(item => [item.series + ' · ' + item.subject, item.total])) + '</section>';
+}
+
+function field(label, control) {
+  return '<label class="field">' + label + control + '</label>';
+}
+
+function openForm(title, contents, label, submit) {
+  dialog.innerHTML = '<div class="dialog-head"><h2 id="dialog-title">' + title +
+    '</h2><button type="button" class="close" aria-label="Fechar" data-action="close">×</button></div>' +
+    '<form class="stack">' + contents + '<p class="form-error" role="alert"></p>' +
+    '<button class="button" type="submit">' + label + '</button></form>';
+  const form = dialog.querySelector('form');
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const submitButton = form.querySelector('[type="submit"]');
+    const error = form.querySelector('.form-error');
+    submitButton.disabled = true;
+    error.textContent = '';
+    try {
+      const result = await submit(Object.fromEntries(new FormData(form)));
+      dialog.close();
+      flash(result.message || 'Você já pode oferecer e solicitar livros.');
+      await refresh();
+      if (result.requestId) navigate('chat-' + result.requestId);
+    } catch (problem) {
+      if (dialog.open && form.isConnected) error.textContent = problem.message;
+      else flash(problem.message, true);
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+  if (!dialog.open) dialog.showModal();
+  (form.querySelector('input, select, textarea') || form.querySelector('[type="submit"]')).focus();
+}
+
+function authPage(register = false) {
+  const name = register ? field('Nome', '<input name="name" autocomplete="name" required maxlength="60">') : '';
+  const username = field('Usuário', '<input name="username" autocomplete="username" autocapitalize="none" required minlength="3" maxlength="30" pattern="[a-zA-Z0-9._\\-]{3,30}" title="Use letras sem acento, números ou os sinais . _ -">');
+  const password = field('Senha', '<input name="password" type="password" autocomplete="' +
+    (register ? 'new-password' : 'current-password') + '" required minlength="8" maxlength="128">' +
+    (register ? '<small class="muted">Use ao menos 8 caracteres.</small>' : ''));
+  const title = register ? 'Crie sua conta' : 'Entre na sua conta';
+  main.innerHTML = '<section class="auth-layout"><div class="hero auth-aside"><div class="hero-content">' +
+    '<h2>Livros que passam de mão em mão.</h2><p>Entre para oferecer, escolher livros e combinar a entrega.</p>' +
+    '</div></div><div class="panel auth-panel"><h1>' + title + '</h1><form class="stack">' +
+    name + username + password + '<p class="form-error" role="alert"></p><button class="button" type="submit">' +
+    (register ? 'Criar conta' : 'Entrar') + '</button></form><p class="auth-switch">' +
+    (register ? 'Já tem conta? <a href="#entrar">Entrar</a>' : 'Primeira vez? <a href="#cadastro">Criar conta</a>') +
+    '</p></div></section>';
+  const form = main.querySelector('form');
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const submit = form.querySelector('button');
+    const error = form.querySelector('.form-error');
+    submit.disabled = true;
+    error.textContent = '';
+    try {
+      await api(register ? '/api/register' : '/api/login', Object.fromEntries(new FormData(form)));
+      state = await api('/api/state');
+      navigate('catalogo');
+    } catch (problem) {
+      error.textContent = problem.message;
+    } finally {
+      submit.disabled = false;
+    }
+  });
+}
+
+function offerForm() {
+  openForm('Oferecer um livro', field('Título', '<input name="title" required maxlength="120">') +
+    field('Série', '<select name="series" required>' + options(state.series, 'Selecione uma série') + '</select>') +
+    field('Disciplina', '<input name="subject" required maxlength="60">') +
+    field('Cidade e bairro', '<input name="location" required maxlength="120" placeholder="Ex.: Maceió, Jaraguá">') +
+    field('Estado de conservação', '<select name="condition" required>' +
+      options(state.conditions, 'Selecione o estado') + '</select>'), 'Publicar oferta',
+    data => api('/api/books', data));
+}
+
+function bookAction(action, id, requestId) {
+  if (action === 'request') {
+    const book = state.catalog.find(entry => entry.id === id);
+    if (!book) return;
+    openForm('Solicitar livro', '<p><strong>' + escape(book.title) + '</strong></p>' +
+      field('Mensagem ao doador', '<textarea name="message" rows="4" maxlength="500" required></textarea>'),
+      'Enviar solicitação', data => api('/api/books/' + id + '/request', data));
+    return;
+  }
+  const prompts = {
+    accept: ['Aceitar solicitação', 'O livro ficará reservado para este aluno. As demais solicitações aguardando serão recusadas.'],
+    cancel: ['Cancelar reserva', 'A solicitação aceita será cancelada e o livro voltará ao catálogo.'],
+    confirm: ['Confirmar entrega', 'Confirme após entregar o livro. A doação passará a contar no painel.'],
+  };
+  const [title, detail] = prompts[action];
+  openForm(title, '<p>' + detail + '</p>', title,
+    () => api('/api/books/' + id + '/' + action, action === 'accept' ? { requestId } : {}));
+}
+
+document.addEventListener('click', async event => {
+  const control = event.target.closest('[data-action]');
+  if (!control) return;
+  const { action, book, request } = control.dataset;
+  if (action === 'close') return dialog.close();
+  if (action === 'login' || action === 'register') return navigate(action === 'register' ? 'cadastro' : 'entrar');
+  if (action === 'logout') {
+    control.disabled = true;
+    try {
+      const result = await api('/api/logout', {});
+      state = await api('/api/state');
+      navigate('inicio');
+      flash(result.message);
+    } catch (problem) {
+      flash(problem.message, true);
+      control.disabled = false;
+    }
+    return;
+  }
+  if (!state?.student) return navigate('entrar');
+  if (action === 'offer') return offerForm();
+  bookAction(action, Number(book), Number(request));
+});
+
+function chatLink(id, label = 'Conversar') {
+  return '<a class="button secondary" href="#chat-' + id + '">' + label + '</a>';
+}
+
+function renderConversations() {
+  const received = state.received.map(item => ({ ...item, person: item.requester }));
+  const sent = state.sent.map(item => ({ ...item, person: item.owner }));
+  const conversations = [...received, ...sent].sort((a, b) => b.id - a.id);
+  main.innerHTML = heading('Conversas', 'Converse com quem ofereceu ou solicitou um livro.') +
+    (conversations.length ? '<div class="stack conversations">' + conversations.map(item =>
+      '<article class="panel conversation-row"><div><h3>' + escape(item.title) +
+      '</h3><p class="muted">' + escape(item.person) + '</p></div>' + badge(item.status) +
+      chatLink(item.id, 'Abrir conversa') + '</article>'
+    ).join('') + '</div>' :
+      empty('Nenhuma conversa ainda.', '<a href="#catalogo">Explorar livros disponíveis</a>'));
+}
+
+function renderChat(id) {
+  main.innerHTML = '<p><a href="#conversas">Voltar às conversas</a></p><section class="panel chat-panel">' +
+    '<header class="chat-heading"><h1>Conversa</h1><p class="muted">Carregando…</p></header>' +
+    '<ol class="chat-messages" aria-label="Mensagens" aria-live="polite"></ol>' +
+    '<p class="chat-status muted" role="status"></p><form class="chat-form" hidden>' +
+    field('Mensagem', '<textarea name="message" rows="2" required maxlength="1000" placeholder="Combine onde e quando encontrar a pessoa"></textarea>') +
+    '<button class="button" type="submit">Enviar</button></form></section>';
+  const panel = main.querySelector('.chat-panel');
+  const info = panel.querySelector('.chat-heading');
+  const history = panel.querySelector('.chat-messages');
+  const status = panel.querySelector('.chat-status');
+  const form = panel.querySelector('form');
+  let shown = '';
+  let revision = 0;
+  let busy = false;
+
+  function display(chat) {
+    if (!panel.isConnected) return;
+    const details = '<h1>' + escape(chat.title) + '</h1><p class="muted">Com ' + escape(chat.person) +
+      (chat.location ? ' · ' + escape(chat.location) : '') + '</p>';
+    if (info.innerHTML !== details) info.innerHTML = details;
+    const key = chat.messages.map(item => item.id).join(',');
+    if (key !== shown) {
+      const nearEnd = !shown || history.scrollHeight - history.scrollTop - history.clientHeight < 70;
+      history.innerHTML = chat.messages.map(item => {
+        const own = item.sender_id === state.student.id;
+        const time = item.created_at ? new Date(Number(item.created_at)).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
+        return '<li class="' + (own ? 'own' : 'peer') + '"><strong>' + (own ? 'Você' : escape(chat.person)) +
+          '</strong><p>' + escape(item.body) + '</p>' + (time ? '<small>' + escape(time) + '</small>' : '') + '</li>';
+      }).join('');
+      shown = key;
+      if (nearEnd) history.scrollTop = history.scrollHeight;
+    }
+    form.hidden = !chat.writable;
+    status.textContent = chat.writable ? '' : 'Conversa encerrada. O histórico continua disponível.';
+  }
+
+  async function update() {
+    if (busy || !panel.isConnected) return;
+    const attempt = ++revision;
+    try {
+      const chat = await api('/api/chats/' + id);
+      if (attempt === revision) display(chat);
+    } catch (problem) {
+      if (panel.isConnected && attempt === revision) status.textContent = problem.message;
+    }
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const submit = form.querySelector('button');
+    const data = Object.fromEntries(new FormData(form));
+    busy = submit.disabled = true;
+    ++revision;
+    try {
+      display(await api('/api/chats/' + id, data));
+      form.reset();
+      history.scrollTop = history.scrollHeight;
+    } catch (problem) {
+      if (panel.isConnected) status.textContent = problem.message;
+    } finally {
+      busy = submit.disabled = false;
+    }
+  });
+  update();
+  chatTimer = window.setInterval(update, 4000);
+}
+
+main.addEventListener('input', event => {
+  if (!event.target.closest('.filters')) return;
+  filters[event.target.name] = event.target.value;
+  if (event.target.name === 'location') {
+    try { localStorage.setItem('folha-local-preference', filters.location); } catch {}
+  }
+  renderResults();
+});
+
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#principal') return;
+  if (location.hash === '#como-funciona') {
+    if (lastPage !== 'inicio') render();
+    document.getElementById('como-funciona')?.scrollIntoView();
+    return;
+  }
+  flash('');
+  render();
+  main.focus();
+  window.scrollTo(0, 0);
+  if (['catalogo', 'atividade', 'conversas', 'painel'].includes(currentPage()) && state?.student) {
+    refresh().catch(() => flash('Não foi possível atualizar os dados.', true));
+  }
+});
+
+render();
+refresh().catch(() => {
+  if (!['inicio', 'entrar', 'cadastro'].includes(currentPage())) {
+    flash('Não foi possível carregar os dados. Verifique se o servidor está em execução.', true);
+  }
+});
+if (localMode) window.addEventListener('storage', () => {
+  if (currentPage().startsWith('chat-')) return;
+  if (['catalogo', 'atividade', 'conversas', 'painel'].includes(currentPage())) refresh().catch(() => {});
+});
+  </script>
+</body>
+</html>
