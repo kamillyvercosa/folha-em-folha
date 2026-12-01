@@ -134,9 +134,8 @@ Responsável por:
 
 ## 10. Edições de execução
 
-* **HTML avulso (`Folha-em-Folha.html`):** dados armazenados em `localStorage` e sessão em `sessionStorage`, ideal para demonstração local sem servidor;
-* **Offline com Python (`server.py`):** servidor HTTP local integrado ao banco SQLite (`folha.sqlite3`);
-* **Vercel (`app.js` + `db/`):** aplicação Node.js/Express conectada a banco PostgreSQL compartilhado (ex.: Neon) para acesso multiusuário entre aparelhos diferentes.
+- **HTML avulso (`Folha-em-Folha.html`):** dados armazenados em `localStorage` e sessão em `sessionStorage`, ideal para demonstração local sem servidor;
+- **Local com Node.js (`server.js`):** servidor HTTP local integrado ao armazenamento em JSON (`folha-db.json`) utilizando módulos nativos do Node.js (`node:http`, `node:fs`, `node:path`, `node:crypto`).
 
 ## 11. Fora do escopo
 

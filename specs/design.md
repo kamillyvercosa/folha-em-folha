@@ -4,7 +4,7 @@
 
 A API é responsável por centralizar as regras de negócio, validar sessões e fornecer ao front-end o estado atualizado do catálogo, das solicitações, do chat e do painel.
 
-Nas edições com servidor (`server.py` em Python/SQLite e `app.js` + `db/store.js` em Node.js/PostgreSQL), a comunicação ocorre via requisições HTTP em JSON. Na edição HTML avulso (`offline/storage.js`), a função `offlineApi()` reproduz exatamente os mesmos contratos utilizando `localStorage` e `sessionStorage`.
+Na edição com servidor (`server.js` em Node.js com persistência em `folha-db.json`), a comunicação ocorre via requisições HTTP em JSON. Na edição HTML avulso (`offline/storage.js`), a função `offlineApi()` reproduz exatamente os mesmos contratos utilizando `localStorage` e `sessionStorage`.
 
 ### 1.1 Dados do estado global (`GET /api/state`)
 

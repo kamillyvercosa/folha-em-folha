@@ -19,7 +19,7 @@ try { applyTheme(localStorage.getItem(themeKey)); } catch { applyTheme(defaultTh
 
 themePicker.addEventListener('change', () => {
   applyTheme(themePicker.value);
-  try { localStorage.setItem(themeKey, themePicker.value); } catch {}
+  try { localStorage.setItem(themeKey, themePicker.value); } catch { }
 });
 
 window.addEventListener('storage', event => {
@@ -31,7 +31,7 @@ const localMode = location.protocol === 'file:' || document.body.dataset.offline
 const filters = { location: '', title: '', series: '', subject: '' };
 let chatTimer;
 let landingObserver;
-try { filters.location = localStorage.getItem('folha-local-preference') || ''; } catch {}
+try { filters.location = localStorage.getItem('folha-local-preference') || ''; } catch { }
 const collator = new Intl.Collator('pt-BR');
 let state;
 let lastPage;
@@ -102,8 +102,8 @@ function render() {
   navigation.innerHTML = state?.student && page !== 'inicio' ? [
     ['catalogo', 'Catálogo'], ['conversas', 'Conversas'], ['atividade', 'Minha atividade'], ['painel', 'Doações'],
   ].map(([id, label]) => '<a href="#' + id + '"' +
-      (page === id || (id === 'conversas' && page.startsWith('chat-')) ? ' aria-current="page"' : '') +
-      '>' + label + '</a>').join('') :
+    (page === id || (id === 'conversas' && page.startsWith('chat-')) ? ' aria-current="page"' : '') +
+    '>' + label + '</a>').join('') :
     '<a href="#inicio">Início</a><a href="#como-funciona">Como funciona</a>';
   account.innerHTML = state?.student
     ? (page === 'inicio' ? '<a class="button secondary" href="#catalogo">Meu acervo</a>' :
@@ -480,7 +480,7 @@ main.addEventListener('input', event => {
   if (!event.target.closest('.filters')) return;
   filters[event.target.name] = event.target.value;
   if (event.target.name === 'location') {
-    try { localStorage.setItem('folha-local-preference', filters.location); } catch {}
+    try { localStorage.setItem('folha-local-preference', filters.location); } catch { }
   }
   renderResults();
 });
@@ -509,5 +509,5 @@ refresh().catch(() => {
 });
 if (localMode) window.addEventListener('storage', () => {
   if (currentPage().startsWith('chat-')) return;
-  if (['catalogo', 'atividade', 'conversas', 'painel'].includes(currentPage())) refresh().catch(() => {});
+  if (['catalogo', 'atividade', 'conversas', 'painel'].includes(currentPage())) refresh().catch(() => { });
 });

@@ -26,11 +26,11 @@ O sistema deve apresentar uma página inicial (`#inicio`) explicando o objetivo 
 
 O sistema deve permitir que o estudante autenticado cadastre uma oferta de livro informando:
 
-* Título;
-* Disciplina;
-* Série;
-* Estado de conservação;
-* Localização (cidade/bairro).
+- Título;
+- Disciplina;
+- Série;
+- Estado de conservação;
+- Localização (cidade/bairro).
 
 ### RF07 — Listagem do catálogo
 
@@ -40,10 +40,10 @@ O sistema deve exibir os livros cadastrados no catálogo (`#catalogo`), apresent
 
 O sistema deve permitir filtrar os resultados do catálogo combinando simultaneamente:
 
-* Título;
-* Disciplina;
-* Série;
-* Localização (cidade ou bairro).
+- Título;
+- Disciplina;
+- Série;
+- Localização (cidade ou bairro).
 
 ### RF09 — Normalização na busca textual
 
@@ -107,12 +107,10 @@ O sistema deve oferecer um seletor de temas na barra superior com as opções **
 
 ### RF24 — Suporte a múltiplas edições de execução
 
-O sistema deve manter a mesma interface e fluxo operacional nas três edições:
+O sistema deve manter a mesma interface e fluxo operacional nas duas edições:
 
-* HTML avulso (`localStorage` / `sessionStorage`);
-* Servidor local Python (`server.py` + SQLite);
-* Servidor Node.js/Express (`app.js` + PostgreSQL na Vercel).
-
+- HTML avulso (`localStorage` / `sessionStorage`);
+- Servidor local Node.js (`server.js` + `folha-db.json`).
 ---
 
 # 2. Requisitos Não Funcionais
@@ -135,11 +133,11 @@ O sistema deve validar os campos obrigatórios antes de persistir ofertas, cadas
 
 ### RNF05 — Integridade transacional
 
-Nas edições com banco de dados relacional (SQLite e PostgreSQL), operações compostas — como aceitar uma solicitação, reservar o livro e recusar os pedidos concorrentes — devem ser executadas dentro de transações atômicas.
+Na edição com servidor (`server.js`), operações compostas — como aceitar uma solicitação, reservar o livro e recusar os pedidos concorrentes — são executadas de forma atômica em memória com gravação segura (`folha-db.json`) e rollback automático em caso de erro.
 
 ### RNF06 — Segurança de senhas
 
-As senhas dos estudantes nunca devem ser armazenadas em texto puro, utilizando derivação criptográfica **scrypt** nos backends (Python e Node.js) e **PBKDF2** via Web Crypto API na edição HTML avulso.
+As senhas dos estudantes nunca devem ser armazenadas em texto puro, utilizando derivação criptográfica **scrypt** no backend Node.js (`node:crypto`) e **PBKDF2** via Web Crypto API na edição HTML avulso.
 
 ### RNF07 — Segurança de sessão
 
@@ -149,9 +147,9 @@ Nas edições com servidor, o identificador de sessão deve ser trafegado por me
 
 Todo conteúdo textual inserido pelos usuários (nomes, títulos, localizações e mensagens de chat) deve passar pela função de sanitização `escape()` antes de ser inserido no DOM.
 
-### RNF09 — Controle de tentativas de autenticação
+### RNF09 — Proteção contra abuso nas rotas
 
-Na edição PostgreSQL, o sistema deve registrar tentativas de autenticação (`auth_attempts`) para mitigar ataques de força bruta no login.
+No servidor Node.js, as requisições devem validar origem (`Sec-Fetch-Site`), tipo de conteúdo (`application/json`) e limite de tamanho do corpo da mensagem antes de processar alterações no banco.
 
 ### RNF10 — Feedback visual ao usuário
 
@@ -179,7 +177,7 @@ Todas as telas devem obedecer aos tokens de cores, tipografia e espaçamentos de
 
 ### RNF16 — Consistência de API
 
-As três edições do sistema devem responder aos mesmos contratos de rotas (`/api/state`, `/api/books`, `/api/books/:id/request`, `/api/chats/:id`), permitindo que o frontend funcione sem alterações de lógica.
+As duas edições do sistema devem responder aos mesmos contratos de rotas (`/api/state`, `/api/books`, `/api/books/:id/request`, `/api/chats/:id`), permitindo que o frontend funcione sem alterações de lógica.
 
 ### RNF17 — Histórico imutável após encerramento
 
@@ -227,9 +225,9 @@ A filtragem por localização, título, disciplina e série deve tratar caracter
 
 O sistema não deve implementar:
 
-* Venda ou pagamento de livros;
-* Cálculo de frete ou logística de envio postal;
-* Avaliação/reputação numérica de usuários;
-* Upload de imagens pesadas ou leitura de código de barras/ISBN;
-* Salas de chat públicas ou fóruns comunitários;
-* Envio de notificações externas por e-mail ou SMS.
+- Venda ou pagamento de livros;
+- Cálculo de frete ou logística de envio postal;
+- Avaliação/reputação numérica de usuários;
+- Upload de imagens pesadas ou leitura automática de ISBN por câmera;
+- Salas de chat públicas ou fórum comunitários;
+- Envio de notificações externas por e-mail ou SMS.
